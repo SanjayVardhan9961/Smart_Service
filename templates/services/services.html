@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Services{% endblock %}
+
+{% block content %}
+<h2>All Services</h2>
+
+<!-- AI Recommended Section -->
+{% if recommended %}
+<div class="mb-4">
+    <h4>⭐ Recommended for You <small class="text-muted fs-6">(Top rated)</small></h4>
+    <div class="row">
+        {% for s in recommended %}
+        <div class="col-md-4">
+            <div class="card border-warning mb-3">
+                <div class="card-body">
+                    <h6 class="card-title">{{ s.name }}</h6>
+                    <p class="card-text text-muted">Category: {{ s.category }}</p>
+                    <p class="card-text">Rating: {{ s.rating }} ⭐</p>
+                    <a href="/bookings/" class="btn btn-sm btn-warning">Book Now</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <hr>
+</div>
+{% endif %}
+
+<!-- All Services -->
+<div class="row">
+    {% for s in services %}
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-title">{{ s.name }}</h6>
+                <p class="card-text text-muted">Category: {{ s.category }}</p>
+                <p class="card-text">Rating: {{ s.rating }} ⭐</p>
+                <a href="/bookings/" class="btn btn-sm btn-outline-primary">Book</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">No services added yet. Ask admin to add services via <a href="/admin/">admin panel</a>.</p>
+    {% endfor %}
+</div>
+{% endblock %}

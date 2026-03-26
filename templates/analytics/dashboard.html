@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block content %}
+<h2>Analytics Dashboard</h2>
+<p class="text-muted">Live platform statistics</p>
+
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h3>{{ users }}</h3>
+            <p class="mb-0">Total Users</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h3>{{ services }}</h3>
+            <p class="mb-0">Total Services</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h3>{{ bookings }}</h3>
+            <p class="mb-0">Total Bookings</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <h3>{{ complaints }}</h3>
+            <p class="mb-0">Total Complaints</p>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row">
+    <!-- Platform Stats Bar Chart -->
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>Platform Overview</h5>
+            <canvas id="statsChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Complaint Sentiment Pie Chart -->
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>Complaint Sentiment Breakdown</h5>
+            <canvas id="sentimentChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js loaded from CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Bar chart — platform stats
+    // chart_labels and chart_data are passed as JSON from analytics/views.py
+    new Chart(document.getElementById('statsChart'), {
+        type: 'bar',
+        data: {
+            labels:   {{ chart_labels|safe }},
+            datasets: [{
+                label:           'Count',
+                data:            {{ chart_data|safe }},
+                backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // Pie chart — complaint sentiment
+    new Chart(document.getElementById('sentimentChart'), {
+        type: 'pie',
+        data: {
+            labels:   {{ sentiment_labels|safe }},
+            datasets: [{
+                data:            {{ sentiment_data|safe }},
+                backgroundColor: ['#dc3545', '#198754', '#6c757d']
+            }]
+        }
+    });
+</script>
+{% endblock %}  
